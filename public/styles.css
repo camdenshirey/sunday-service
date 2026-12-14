@@ -71,6 +71,7 @@ button.danger {
   border: 1px solid #e4c7bf;
 }
 
+[hidden] { display: none !important; }
 button.primary { background: var(--gold-deep); }
 button:disabled { opacity: 0.45; cursor: not-allowed; }
 button.ghost, .danger {

@@ -4,6 +4,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Sunday Service</title>
+    <script>
+      (function () {
+        if (location.protocol !== "http:" && location.protocol !== "https:") return;
+        var path = location.pathname;
+        if (path.endsWith("/index.html")) path = path.slice(0, path.length - "index.html".length);
+        else if (!path.endsWith("/")) path += "/";
+        var base = document.createElement("base");
+        base.href = path;
+        document.head.appendChild(base);
+      })();
+    </script>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -19,7 +30,7 @@
     </header>
 
     <form id="open-form" class="open-form">
-      <p class="hint">Double-click this page to open it in Edge or Chrome. Choose the <strong>.pro6plx</strong> playlist from your computer. Nothing here needs PowerShell.</p>
+      <p class="hint">Choose the <strong>.pro6plx</strong> playlist from your computer. Nothing here needs PowerShell.</p>
       <label class="file-button choose">
         Choose playlist
         <input id="playlist-file" type="file" accept=".pro6plx" hidden />
