@@ -1,0 +1,13 @@
+{
+  "name": "sunday-service",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node scripts/check.js"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "^0.9.8",
+    "busboy": "^1.6.0"
+  }
+}
