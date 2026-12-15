@@ -3,11 +3,22 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node server.js",
-    "check": "node scripts/check.js"
+    "start": "vite --port 5173 --strictPort",
+    "dev": "vite --port 5173 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 5173 --strictPort",
+    "server": "node server.js",
+    "check": "node scripts/check.js",
+    "check:website": "node scripts/check-website.js"
   },
   "dependencies": {
     "@xmldom/xmldom": "^0.9.8",
-    "busboy": "^1.6.0"
+    "busboy": "^1.6.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.3"
   }
 }

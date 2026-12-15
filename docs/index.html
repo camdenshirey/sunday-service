@@ -1,64 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sunday Service</title>
-    <script>
-      (function () {
-        if (location.protocol !== "http:" && location.protocol !== "https:") return;
-        var path = location.pathname;
-        if (path.endsWith("/index.html")) path = path.slice(0, path.length - "index.html".length);
-        else if (!path.endsWith("/")) path += "/";
-        var base = document.createElement("base");
-        base.href = path;
-        document.head.appendChild(base);
-      })();
-    </script>
-    <link rel="stylesheet" href="styles.css" />
+    <script type="module" crossorigin src="./assets/index-BYXy5vwO.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CqysHxco.css">
   </head>
   <body>
-    <header class="top">
-      <div>
-        <p class="eyebrow">ProPresenter 6</p>
-        <h1>Sunday Service</h1>
-      </div>
-      <div class="top-actions">
-        <p id="status" class="status">Choose the Sunday playlist to start.</p>
-        <button id="export" class="primary" type="button" disabled>Export for church</button>
-      </div>
-    </header>
-
-    <form id="open-form" class="open-form">
-      <p class="hint">Choose the <strong>.pro6plx</strong> playlist from your computer. Nothing here needs PowerShell.</p>
-      <label class="file-button choose">
-        Choose playlist
-        <input id="playlist-file" type="file" accept=".pro6plx" hidden />
-      </label>
-    </form>
-
-    <main id="workspace" hidden>
-      <section class="rundown" aria-label="Service rundown">
-        <div class="panel-head">
-          <label for="playlist-name">Playlist</label>
-          <input id="playlist-name" />
-        </div>
-        <ol id="items"></ol>
-        <div class="add-row">
-          <button id="add-header" type="button">Add section</button>
-          <label class="file-button">
-            Add song
-            <input id="add-song" type="file" accept=".pro6" hidden />
-          </label>
-          <label class="file-button">
-            Add video
-            <input id="add-video" type="file" accept="video/mp4,video/quicktime,.mp4,.mov,.m4v" hidden />
-          </label>
-        </div>
-      </section>
-      <section id="detail" class="detail" aria-live="polite"></section>
-    </main>
-    <script src="engine.js"></script>
-    <script src="app.js"></script>
+    <div id="root"></div>
   </body>
 </html>

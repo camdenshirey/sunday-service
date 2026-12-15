@@ -1,5 +1,5 @@
-/* Browser engine for the Sunday Service page. No PowerShell and no server. */
-const Sunday = (() => {
+/* Browser engine for the Sunday Service app. */
+export const Sunday = (() => {
   const SIG_LOCAL = 0x04034b50;
   const SIG_CENTRAL = 0x02014b50;
   const SIG_EOCD = 0x06054b50;
@@ -1065,4 +1065,3 @@ const Sunday = (() => {
 
   return { openFile, getModel, updateModel, addHeader, addMedia, addSong, addSlide, removeSlide, replaceSlidePicture, exportBundle, exportParts };
 })();
-window.Sunday = Sunday;

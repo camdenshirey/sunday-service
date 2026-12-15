@@ -1,26 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
-import vm from "node:vm";
 import { DOMParser, XMLSerializer } from "@xmldom/xmldom";
 import { openZip, readEntry } from "../lib/zip64.js";
 
+globalThis.DOMParser = DOMParser;
+globalThis.XMLSerializer = XMLSerializer;
+
 const source = "C:\\Users\\camde\\Downloads\\SERVICE.pro6plx";
-const code = fs.readFileSync(new URL("../public/engine.js", import.meta.url), "utf8");
-const context = vm.createContext({
-  DOMParser,
-  XMLSerializer,
-  TextEncoder,
-  TextDecoder,
-  crypto,
-  URL,
-  console,
-  btoa: (value) => Buffer.from(value, "binary").toString("base64"),
-  atob: (value) => Buffer.from(value, "base64").toString("binary"),
-  showSaveFilePicker: undefined,
-});
-context.window = context;
-vm.runInContext(code, context);
-const { Sunday } = context;
+const { Sunday } = await import("../src/engine.js");
 
 class DiskFile {
   constructor(filePath, name = path.basename(filePath)) {
